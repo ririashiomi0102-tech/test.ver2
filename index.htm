@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高木払い | 公式サイト</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap)" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent-light: #ff6b6b;
+            --text: #eaeaea;
+            --text-muted: #a0a0a0;
+            --bg: #0f0f1a;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(233, 69, 96, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text);
+            transition: 0.3s;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(233, 69, 96, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(22, 33, 62, 0.8) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image {
+            width: 280px;
+            height: 350px;
+            margin: 0 auto 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(233, 69, 96, 0.3);
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            letter-spacing: 0.3em;
+            margin-bottom: 2rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--accent);
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes scroll {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 30px; }
+        }
+
+        /* ===== Section Common ===== */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            letter-spacing: 0.2em;
+            font-size: 0.9rem;
+        }
+
+        /* ===== Profile Section ===== */
+        #profile {
+            background: linear-gradient(180deg, transparent, rgba(22, 33, 62, 0.3), transparent);
+        }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .profile-image {
+            position: relative;
+        }
+
+        .profile-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-image-placeholder {
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            border: 3px solid var(--accent);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .profile-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-light);
+        }
+
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .profile-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-table th,
+        .profile-table td {
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .profile-table th {
+            width: 30%;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .profile-text {
+            margin-top: 2rem;
+            color: var(--text-muted);
+            line-height: 2;
+        }
+
+        /* ===== News Section ===== */
+        #news {
+            background: var(--primary);
+            border-radius: 30px;
+            margin: 4rem auto;
+            padding: 4rem 3rem;
+        }
+
+        .news-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .news-tab {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--accent);
+            background: transparent;
+            color: var(--text);
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .news-tab:hover,
+        .news-tab.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .news-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .news-item {
+            display: flex;
+            gap: 2rem;
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: background 0.3s;
+            align-items: flex-start;
+        }
+
+        .news-item:hover {
+            background: rgba(233, 69, 96, 0.1);
+        }
+
+        .news-date {
+            min-width: 100px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .news-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--accent);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .news-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== Gallery Section ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== Live Section ===== */
+        #live {
+            background: linear-gradient(180deg, transparent, rgba(233, 69, 96, 0.05), transparent);
+        }
+
+        .live-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .live-item {
+            display: grid;
+            grid-template-columns: 150px 1fr auto;
+            gap: 2rem;
+            padding: 2rem;
+            background: var(--secondary);
+            border-radius: 15px;
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .live-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(233, 69, 96, 0.2);
+        }
+
+        .live-date {
+            text-align: center;
+        }
+
+        .live-date .month {
+            font-size: 0.9rem;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .live-date .day {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .live-date .weekday {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .live-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .live-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .live-info .venue {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .live-info .venue svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--accent);
+        }
+
+        .live-button {
+            padding: 0.8rem 2rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .live-button:hover {
+            background: var(--accent-light);
+            transform: scale(1.05);
+        }
+
+        .live-button.sold-out {
+            background: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        /* ===== SNS Section ===== */
+        #sns {
+            text-align: center;
+        }
+
+        .sns-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .sns-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2rem 3rem;
+            background: var(--secondary);
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .sns-link:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.2);
+        }
+
+        .sns-link svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--text);
+            transition: fill 0.3s;
+        }
+
+        .sns-link:hover svg {
+            fill: var(--accent);
+        }
+
+        .sns-link span {
+            font-weight: 500;
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--primary);
+            border-top: 1px solid rgba(233, 69, 96, 0.2);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ===== Mobile Responsive ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--primary);
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .profile-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .live-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .live-date {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                align-items: baseline;
+            }
+
+            .sns-links {
+                gap: 1rem;
+            }
+
+            .sns-link {
+                padding: 1.5rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">高木払い</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#profile">PROFILE</a></li>
+            <li><a href="#news">NEWS</a></li>
+            <li><a href="#gallery">GALLERY</a></li>
+            <li><a href="#live">LIVE</a></li>
+            <li><a href="#sns">SNS</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-image">
+                <!-- 宣材写真をここに設定 -->
+                <div class="hero-image-placeholder">📸</div>
+                <!-- <img src="your-photo.jpg" alt="高木払い"> -->
+            </div>
+            <h1>高木払い</h1>
+            <p class="hero-subtitle">COMEDIAN</p>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile">
+        <h2 class="section-title">PROFILE</h2>
+        <p class="section-subtitle">プロフィール</p>
+        
+        <div class="profile-container">
+            <div class="profile-image">
+                <!-- 宣材写真をここに設定 -->
+                <div class="profile-image-placeholder">🎤</div>
+                <!-- <img src="your-profile-photo.jpg" alt="高木払い プロフィール写真"> -->
+            </div>
+            <div class="profile-info">
+                <h3>高木払い</h3>
+                <table class="profile-table">
+                    <tr>
+                        <th>名前</th>
+                        <td>高木払い（たかぎばらい）</td>
+                    </tr>
+                    <tr>
+                        <th>出身地</th>
+                        <td>神奈川県</td>
+                    </tr>
+                    <tr>
+                        <th>身長</th>
+                        <td>---cm</td>
+                    </tr>
+                    <tr>
+                        <th>体重</th>
+                        <td>---kg</td>
+                    </tr>
+                    <tr>
+                        <th>学歴</th>
+                        <td>神奈川大学 経済学部 卒業</td>
+                    </tr>
+                </table>
+                <p class="profile-text">
+                    <!-- 自己紹介文をここに追加 -->
+                    神奈川県出身のお笑い芸人。独自の視点と切れ味のあるツッコミで観客を魅了する。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news">
+        <h2 class="section-title">NEWS</h2>
+        <p class="section-subtitle">お知らせ</p>
+        
+        <div class="news-tabs">
+            <button class="news-tab active" onclick="filterNews('all')">ALL</button>
+            <button class="news-tab" onclick="filterNews('tv')">テレビ</button>
+            <button class="news-tab" onclick="filterNews('live')">ライブ</button>
+            <button class="news-tab" onclick="filterNews('other')">その他</button>
+        </div>
+        
+        <div class="news-list">
+            <div class="news-item" data-category="tv">
+                <div class="news-date">2025.01.15</div>
+                <div class="news-content">
+                    <span class="news-tag">TV</span>
+                    <h4>「〇〇番組」に出演しました！</h4>
+                    <p>詳細はこちらをご覧ください。</p>
+                </div>
+            </div>
+            <div class="news-item" data-category="live">
+                <div class="news-date">2025.01.10</div>
+                <div class="news-content">
+                    <span class="news-tag">LIVE</span>
+                    <h4>単独ライブ開催決定！</h4>
+                    <p>チケット情報は近日公開予定です。</p>
+                </div>
+            </div>
+            <div class="news-item" data-category="other">
+                <div class="news-date">2025.01.05</div>
+                <div class="news-content">
+                    <span class="news-tag">OTHER</span>
+                    <h4>公式サイトをリニューアルしました</h4>
+                    <p>今後ともよろしくお願いいたします。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2 class="section-title">GALLERY</h2>
+        <p class="section-subtitle">宣材写真</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-placeholder">📷</div>
+                <!-- <img src="gallery1.jpg" alt="宣材写真1"> -->
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">📷</div>
+                <!-- <img src="gallery2.jpg" alt="宣材写真2"> -->
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">📷</div>
+                <!-- <img src="gallery3.jpg" alt="宣材写真3"> -->
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">📷</div>
+                <!-- <img src="gallery4.jpg" alt="宣材写真4"> -->
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">📷</div>
+                <!-- <img src="gallery5.jpg" alt="宣材写真5"> -->
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">📷</div>
+                <!-- <img src="gallery6.jpg" alt="宣材写真6"> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Section -->
+    <section id="live">
+        <h2 class="section-title">LIVE</h2>
+        <p class="section-subtitle">ライブ出演情報</p>
+        
+        <div class="live-list">
+            <div class="live-item">
+                <div class="live-date">
+                    <div class="month">2025.02</div>
+                    <div class="day">15</div>
+                    <div class="weekday">SAT</div>
+                </div>
+                <div class="live-info">
+                    <h4>〇〇ライブ 2025</h4>
+                    <p>OPEN 18:00 / START 19:00</p>
+                    <div class="venue">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        <span>〇〇ホール（東京）</span>
+                    </div>
+                </div>
+                <button class="live-button">詳細・予約</button>
+            </div>
+            <div class="live-item">
+                <div class="live-date">
+                    <div class="month">2025.03</div>
+                    <div class="day">01</div>
+                    <div class="weekday">SAT</div>
+                </div>
+                <div class="live-info">
+                    <h4>お笑いフェス 2025</h4>
+                    <p>OPEN 14:00 / START 15:00</p>
+                    <div class="venue">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        <span>△△アリーナ（大阪）</span>
+                    </div>
+                </div>
+                <button class="live-button">詳細・予約</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SNS Section -->
+    <section id="sns">
+        <h2 class="section-title">SNS</h2>
+        <p class="section-subtitle">フォローしてね！</p>
+        
+        <div class="sns-links">
+            <a href="[twitter.com](https://twitter.com/)" target="_blank" rel="noopener noreferrer" class="sns-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                <span>X (Twitter)</span>
+            </a>
+            <a href="[instagram.com](https://instagram.com/)" target="_blank" rel="noopener noreferrer" class="sns-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Instagram</span>
+            </a>
+            <a href="[tiktok.com](https://tiktok.com/)" target="_blank" rel="noopener noreferrer" class="sns-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+                <span>TikTok</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 高木払い All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // News filter
+        function filterNews(category) {
+            const tabs = document.querySelectorAll('.news-tab');
+            const items = document.querySelectorAll('.news-item');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(15, 15, 26, 0.98)';
+            } else {
+                nav.style.background = 'rgba(15, 15, 26, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
